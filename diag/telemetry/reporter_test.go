@@ -154,7 +154,7 @@ func TestHandler_Metrics_Otlp_Export(t *testing.T) {
 
 		handler.ForceFlush(t.Context())
 
-		assert.True(t, collector.hasMetric("http.server.request.body.size"))
+		assert.True(t, collector.hasMetric("http.server.request.duration"))
 	})
 	t.Run("http client", func(t *testing.T) {
 		h := http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
@@ -169,7 +169,7 @@ func TestHandler_Metrics_Otlp_Export(t *testing.T) {
 
 		handler.ForceFlush(t.Context())
 
-		assert.True(t, collector.hasMetric("http.client.request.body.size"))
+		assert.True(t, collector.hasMetric("http.client.request.duration"))
 	})
 	t.Run("conn", func(t *testing.T) {
 		handler.RecordConnections(5, "sdk", "grpc", "flag")
